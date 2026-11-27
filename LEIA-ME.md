@@ -25,6 +25,14 @@ folhas de jogo para imprimir e exportação para Excel.
   desempate (e a sua ordem) e prémios.
 - Imprimir folhas de jogo (4 por A4) e exportar tudo para Excel.
 
+## Três formas de usar
+
+- **Site online** (Vercel + Supabase): todos acedem pela internet.
+- **Portátil** (`TorneioSueca.exe`): funciona sem internet. Os telemóveis ligam-se pelo Wi-Fi da sala.
+- **Modo local** (site sem Supabase): só no navegador onde foi aberto. Serve para testes.
+
+Pode passar um torneio de uma forma para outra com "Guardar em ficheiro" e "Abrir torneio de um ficheiro".
+
 ## Experimentar no computador
 
 É preciso ter o [Node.js](https://nodejs.org) (versão 18 ou mais recente).
@@ -78,6 +86,31 @@ escrever quem tem sessão iniciada.
    acompanharem a classificação no telemóvel.
 6. No fim, use **Exportar Excel** para guardar um arquivo.
 
+## Versão para o portátil (Windows)
+
+O programa liga a app no portátil, sem internet. O portátil tem acesso total e os telemóveis
+na mesma rede Wi-Fi entram com uma palavra-passe.
+
+- `release/Instalar-TorneioSueca.exe`: instalador para levar numa pen. Instala em Programas,
+  cria atalhos, abre a Firewall para redes privadas e regista a desinstalação. Os dados ficam em
+  `Documentos\Torneio de Sueca` e não são apagados ao atualizar ou desinstalar.
+- `release/TorneioSueca.exe`: versão portátil, sem instalar. Guarda os dados numa pasta
+  `dados-torneio` ao lado do executável.
+- Instruções para quem o usa: `release/LEIA-ME.txt`.
+
+Para gerar de novo depois de alterar o código (num computador com o NSIS instalado, por
+exemplo `sudo apt install nsis` no Linux):
+
+```bash
+npm install
+npm run instalador   # cria release/TorneioSueca.exe e release/Instalar-TorneioSueca.exe
+npm run exe          # só o executável portátil
+npm run local        # experimentar o modo portátil no próprio computador
+```
+
+O servidor está em `server/server.cjs` (sem bibliotecas externas). O instalador está em
+`instalador/instalador.nsi`.
+
 ## Estrutura
 ```
 src/lib/schedule.js     calendário (método do círculo) e distribuição por dias
@@ -85,6 +118,9 @@ src/lib/standings.js    classificação, desempates e prémios
 src/lib/db.js           escolhe Supabase ou modo local
 src/lib/supabaseDb.js   acesso ao Supabase com tempo real
 src/lib/localDb.js      modo local (localStorage)
+src/lib/serverDb.js     modo portátil (fala com server/server.cjs)
+src/lib/transfer.js     guardar/abrir torneio em ficheiro
+server/server.cjs       servidor local do executável
 src/pages/              páginas públicas, TV e gestão
 supabase/schema.sql     tabelas e regras de segurança
 ```

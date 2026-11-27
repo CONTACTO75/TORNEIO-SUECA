@@ -1,0 +1,60 @@
+﻿TORNEIO DE SUECA - PROGRAMA PARA WINDOWS
+=========================================
+
+INSTALAR (a partir da pen)
+1. Ligue a pen ao computador e dê dois cliques em Instalar-TorneioSueca.exe.
+2. Se aparecer "O Windows protegeu o seu PC", carregue em "Mais informações"
+   e depois em "Executar mesmo assim". (Aparece porque o programa não está
+   assinado digitalmente, não por ter algum problema.)
+3. Aceite o pedido de permissão do Windows (é preciso para instalar e para
+   deixar os telemóveis ligarem-se pela Firewall).
+4. Siga os passos. No fim ficam atalhos no Ambiente de Trabalho e no menu
+   Iniciar. Depois de instalado, a pen pode ser retirada.
+
+Para atualizar para uma versão nova, basta correr o instalador novo:
+os dados mantêm-se.
+
+ABRIR NO DIA DO TORNEIO
+- Abra "Torneio de Sueca" pelo atalho. Aparece uma janela preta e a app abre
+  no navegador. A janela preta É a app: não a feche durante o torneio.
+  Para desligar no fim, feche essa janela.
+
+SÓ COM O PORTÁTIL
+Não é preciso palavra-passe. Ligue a TV por HDMI, carregue em "Abrir ecrã TV",
+arraste essa janela para a TV e carregue em "Ecrã inteiro".
+
+COM TELEMÓVEIS
+1. Na gestão, no quadro "Ligar telemóveis", defina uma palavra-passe.
+2. Os telemóveis têm de estar na MESMA rede Wi-Fi que o portátil.
+3. Carregue em "Mostrar códigos QR": um é para o público ver a classificação,
+   o outro é para a organização lançar resultados.
+4. Cada telemóvel da organização escreve o seu nome e a palavra-passe.
+
+SE OS TELEMÓVEIS NÃO SE LIGAREM
+- Confirme que estão na mesma rede Wi-Fi que o portátil.
+- Algumas redes (cafés, redes de convidados) não deixam os aparelhos falarem
+  entre si. Solução: no portátil, ative a "Zona Wi-Fi Móvel"
+  (Definições > Rede e Internet > Zona Wi-Fi Móvel) e ligue os telemóveis a
+  essa rede. Funciona sem internet. Depois feche e volte a abrir a app.
+- Se o Windows tratar a rede como "Pública", mude-a para "Privada"
+  (Definições > Rede e Internet > propriedades da rede).
+
+OS DADOS
+- Ficam em Documentos\Torneio de Sueca (há um botão "Abrir pasta" na gestão).
+- Em "copias-de-seguranca" é guardada uma cópia ao abrir, a cada 10 minutos
+  com alterações e ao fechar (mantém as últimas 40).
+- Desinstalar o programa NÃO apaga os dados.
+- Para recuperar uma cópia: feche a app, copie o ficheiro da cópia para
+  Documentos\Torneio de Sueca, mude-lhe o nome para dados.json e abra a app.
+- Para passar os torneios para outro computador, copie a pasta
+  Documentos\Torneio de Sueca para o mesmo sítio no outro computador
+  (com a app fechada), ou use "Guardar em ficheiro" / "Abrir torneio de
+  um ficheiro".
+
+DESINSTALAR
+Definições do Windows > Aplicações > Torneio de Sueca > Desinstalar,
+ou menu Iniciar > Torneio de Sueca > Desinstalar.
+
+PASSAR UM TORNEIO ENTRE O SITE ONLINE E O PORTÁTIL
+- Dentro do torneio, "Guardar em ficheiro" cria um ficheiro .torneio.json.
+- No outro lado, em "Gestão de torneios", use "Abrir torneio de um ficheiro".

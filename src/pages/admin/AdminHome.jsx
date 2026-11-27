@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { db, isLocalMode } from '../../lib/db'
+import { db, isLocalMode, isServerMode } from '../../lib/db'
+import { importTournamentFile } from '../../lib/transfer'
+import ServerPanel from './ServerPanel'
 import { defaultSettings } from '../../lib/defaults'
 import { fmtDates } from '../../lib/format'
 import { importExample } from '../../lib/seed'
@@ -34,6 +36,21 @@ export default function AdminHome() {
     }
   }
 
+  async function importFile(e) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setBusy(true)
+    setError(null)
+    try {
+      const id = await importTournamentFile(file)
+      nav(`/admin/t/${id}`)
+    } catch (err) {
+      setError(err)
+      setBusy(false)
+    }
+  }
+
   async function loadExample() {
     setBusy(true)
     try {
@@ -49,6 +66,7 @@ export default function AdminHome() {
     <div className="shell admin">
       <AdminBar user={user} />
       <main className="wrap">
+        {isServerMode && <ServerPanel user={user} />}
         {error && <ErrorBox error={error} />}
         <div className="section-head"><h2>Torneios</h2></div>
         {!list ? <Loading /> : list.length === 0 ? (
@@ -74,6 +92,18 @@ export default function AdminHome() {
           </label>
           <button className="btn primary" disabled={busy || !name.trim()}>Criar torneio</button>
         </form>
+
+        <div className="panel subtle">
+          <h3>Abrir torneio de um ficheiro</h3>
+          <p className="small">
+            Para trazer um torneio do site online para o portátil, ou o contrário. No outro lado, use "Guardar em ficheiro" dentro do torneio.
+            O torneio é criado como cópia nova; o original não é alterado.
+          </p>
+          <label className="btn">
+            Escolher ficheiro .torneio.json
+            <input type="file" accept=".json,application/json" className="visually-hidden" onChange={importFile} disabled={busy} />
+          </label>
+        </div>
 
         <div className="panel subtle">
           <h3>Experimentar com dados reais</h3>

@@ -1,0 +1,2 @@
+Este ficheiro indica que o Torneio de Sueca foi instalado.
+Os dados ficam em Documentos\Torneio de Sueca.

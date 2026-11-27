@@ -69,6 +69,7 @@ export default function AdminTournament() {
           <Link className="btn ghost small" to={`/t/${tid}/tv`} target="_blank">Abrir ecrã TV</Link>
           <Link className="btn ghost small" to={`/admin/t/${tid}/imprimir`}>Imprimir folhas de jogo</Link>
           <button type="button" className="btn ghost small" onClick={async () => (await import('../../lib/exportXlsx')).exportTournament(data)}>Exportar Excel</button>
+          <button type="button" className="btn ghost small" onClick={async () => (await import('../../lib/transfer')).downloadTournamentFile(data)}>Guardar em ficheiro</button>
         </div>
         <TvPointsToggle tournament={data.tournament} />
         <nav className="tabs" role="tablist">

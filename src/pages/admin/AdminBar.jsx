@@ -11,7 +11,7 @@ export default function AdminBar({ user, children }) {
         </div>
         <div className="admin-user">
           <span className="muted small">{isLocalMode ? 'Modo local' : user?.email}</span>
-          {!isLocalMode && (
+          {!isLocalMode && !user?.local && (
             <button type="button" className="btn ghost small" onClick={() => db.auth.signOut()}>Sair</button>
           )}
         </div>
